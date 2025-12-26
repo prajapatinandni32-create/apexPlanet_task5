@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Listing Page | Nandni</title>
+
+<style>
+:root{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#ffffff;
+  --primary:#00bcd4;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  padding-top:80px; /* navbar space */
+}
+
+/* ---------- NAVBAR ---------- */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#000;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+nav h3{
+  color:var(--primary);
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  border:1px solid var(--primary);
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:14px;
+}
+
+/* ---------- PAGE ---------- */
+.container{
+  padding:20px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:var(--primary);
+}
+
+/* ---------- CONTROLS ---------- */
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+select{
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+
+/* ---------- PRODUCTS ---------- */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* ---------- CARD ---------- */
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 15px var(--primary);
+}
+
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card h4{
+  margin:10px 0 5px;
+}
+
+.price{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:480px){
+  nav h3{
+    font-size:16px;
+  }
+
+  nav a{
+    font-size:12px;
+    padding:5px 12px;
+  }
+
+  .card img{
+    height:130px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h3>🛒 Store</h3>
+  <a href="index.html">Home</a>
+</nav>
+
+<div class="container">
+<h2>Product Listing Page</h2>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <select id="categoryFilter">
+    <option value="all">All Categories</option>
+    <option value="mobile">Mobile</option>
+    <option value="laptop">Laptop</option>
+    <option value="accessory">Accessory</option>
+  </select>
+
+  <select id="sortPrice">
+    <option value="">Sort by Price</option>
+    <option value="low">Low to High</option>
+    <option value="high">High to Low</option>
+  </select>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="productList"></div>
+</div>
+
+<script>
+const products = [
+  {name:"iPhone 14", category:"mobile", price:70000, image:"img/iphone.jpg"},
+  {name:"Samsung Galaxy", category:"mobile", price:45000, image:"img/OIP.jpg"},
+  {name:"HP Laptop", category:"laptop", price:60000, image:"img/hp.avif"},
+  {name:"Dell Laptop", category:"laptop", price:55000, image:"img/dell.jpg"},
+  {name:"Wireless Mouse", category:"accessory", price:1500, image:"img/mos.webp"},
+  {name:"Headphones", category:"accessory", price:2500, image:"img/headphn.jpg"}
+];
+
+const productList = document.getElementById("productList");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortPrice = document.getElementById("sortPrice");
+
+function displayProducts(list){
+  productList.innerHTML = list.map(p => `
+    <div class="card">
+      <img src="${p.image}" alt="${p.name}" onerror="this.src='img/default.png'">
+      <h4>${p.name}</h4>
+      <p class="price">₹ ${p.price}</p>
+    </div>
+  `).join("");
+}
+
+function updateProducts(){
+  let list = categoryFilter.value === "all"
+    ? [...products]
+    : products.filter(p => p.category === categoryFilter.value);
+
+  if(sortPrice.value === "low") list.sort((a,b)=>a.price-b.price);
+  if(sortPrice.value === "high") list.sort((a,b)=>b.price-a.price);
+
+  displayProducts(list);
+}
+
+categoryFilter.addEventListener("change", updateProducts);
+sortPrice.addEventListener("change", updateProducts);
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
